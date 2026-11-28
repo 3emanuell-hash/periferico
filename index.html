@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>Oráculo Periférico — Tiradas y Mazo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,21 +88,9 @@
       letter-spacing: 0.04em;
     }
 
-    .ig-badge {
-      font-size: 0.78rem;
-      color: var(--gold);
-      border: 1px solid var(--border-gold);
-      background: rgba(212, 175, 106, 0.08);
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      text-decoration: none;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
     nav {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 0.5rem;
     }
 
@@ -598,9 +587,9 @@
       background: var(--bg-elev);
       border: 1px solid var(--border-gold);
       border-radius: 14px;
-      max-width: 720px;
+      max-width: 680px;
       width: 100%;
-      max-height: 92vh;
+      max-height: 90vh;
       overflow-y: auto;
       padding: 1.5rem;
       display: flex;
@@ -612,39 +601,6 @@
       font-family: 'Cinzel', serif;
       color: var(--gold);
       font-size: 1.2rem;
-    }
-
-    .modal-preview-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--bg-card);
-    }
-
-    .modal-preview-art {
-      width: 100%;
-      max-height: 360px;
-      background: #0e0e14;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .modal-preview-art img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .modal-full-text {
-      padding: 1rem 1.15rem;
-      font-size: 0.9rem;
-      color: var(--text);
-      white-space: pre-line;
-      line-height: 1.6;
     }
 
     .form-group {
@@ -669,7 +625,7 @@
     }
 
     .form-group textarea {
-      min-height: 180px;
+      min-height: 190px;
       resize: vertical;
       line-height: 1.5;
     }
@@ -693,12 +649,11 @@
         <div class="astro-sigil" title="Sol · Luna · Mercurio">☉ ☽ ☿</div>
         <div>
           <h1>ORÁCULO PERIFÉRICO</h1>
-          <p>Tiradas generales, de relación, estratégicas y políticas</p>
+          <p>Tiradas generales, afectivas, estratégicas y políticas</p>
         </div>
       </div>
 
       <nav>
-        <span class="ig-badge">Instagram: @tarotdelconurbano</span>
         <button class="tab-btn active" data-view="tiradas">Tiradas</button>
         <button class="tab-btn" data-view="mazo">Mazo (<span id="count-total">0</span>)</button>
         <button class="tab-btn" data-view="json">JSON / Respaldo</button>
@@ -726,7 +681,7 @@
         <div class="spread-pills">
           <button class="spread-pill active" data-spread="cruz">☉ Cruz Periférica (5)</button>
           <button class="spread-pill" data-spread="pasado">☉☽☿ Pasado, Presente y Futuro (3)</button>
-          <button class="spread-pill" data-spread="relacion">☉☽☿ Relación (7)</button>
+          <button class="spread-pill" data-spread="pareja">☉☽ Pareja y Amor (4)</button>
           <button class="spread-pill" data-spread="caminos">☿ Tres Caminos (3)</button>
           <button class="spread-pill" data-spread="dia">☽ Pulso del Día (1)</button>
           <button class="spread-pill" data-spread="vinculo">☉☽ Vínculo y Umbral (4)</button>
@@ -788,17 +743,12 @@
     </section>
   </main>
 
-  <!-- MODAL VER COMPLETA / EDITAR CARTA -->
+  <!-- MODAL EDITAR / LEER CARTA -->
   <div class="modal-backdrop" id="card-modal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 id="modal-heading">Carta</h2>
+        <h2 id="modal-heading">Editar Carta</h2>
         <button class="btn" id="btn-close-modal">✕</button>
-      </div>
-
-      <div class="modal-preview-box" id="modal-full-view">
-        <div class="modal-preview-art" id="modal-art-container"></div>
-        <div class="modal-full-text" id="modal-text-container"></div>
       </div>
 
       <input type="hidden" id="edit-id" />
@@ -811,7 +761,7 @@
       <div class="form-group">
         <label>Imagen asignada (URL o archivo de /img)</label>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <input type="text" id="edit-image" style="flex:1;" placeholder="https://raw.githubusercontent.com/3emanuell-hash/periferico/main/img/..." />
+          <input type="text" id="edit-image" style="flex:1;" placeholder="https://cdn.jsdelivr.net/gh/3emanuell-hash/periferico@main/img/..." />
           <select id="edit-repo-image-select" style="max-width:230px;">
             <option value="">-- Elegir imagen de /img --</option>
           </select>
@@ -824,31 +774,27 @@
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
-        <button class="btn" id="btn-cancel-modal">Cerrar</button>
-        <button class="btn btn-primary" id="btn-save-card">Guardar Cambios</button>
+        <button class="btn" id="btn-cancel-modal">Cancelar</button>
+        <button class="btn btn-primary" id="btn-save-card">Guardar Carta</button>
       </div>
     </div>
   </div>
 
   <footer>
-    Oráculo Periférico · Instagram: <strong>@tarotdelconurbano</strong> · Repositorio: <code>3emanuell-hash/periferico</code>
+    Oráculo Periférico · Repositorio: <code>3emanuell-hash/periferico</code>
   </footer>
 
   <script>
     const GITHUB_OWNER = '3emanuell-hash';
     const GITHUB_REPO = 'periferico';
-    const STORAGE_KEY = 'oraculo_periferico_v4';
+    const STORAGE_KEY = 'oraculo_periferico_v3';
 
-    function rawImgUrl(filename) {
-      return `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/img/${encodeURIComponent(filename)}`;
-    }
-
-    function cdnImgUrl(filename) {
+    function imgUrl(filename) {
       return `https://cdn.jsdelivr.net/gh/${GITHUB_OWNER}/${GITHUB_REPO}@main/img/${encodeURIComponent(filename)}`;
     }
 
-    function imgUrl(filename) {
-      return rawImgUrl(filename);
+    function fallbackImgUrl(filename) {
+      return `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/img/${encodeURIComponent(filename)}`;
     }
 
     const REPO_IMG_FILES = [
@@ -933,7 +879,7 @@
       {
         id: "rio",
         title: "Rio",
-        image: rawImgUrl("rio.png"),
+        image: imgUrl("rio.png"),
         text: "Agua dulce\nRefrescante y viva\nQue arrastra y empuja\nFluye sin importar la forma, no tiene resistencia por que no se apega al lugar\nEs suave y arrolladora al mismo tiempo\nQue dirección y por donde pasan esos ríos\nQuien y para que controlarlos\nSi no se cuida y respeta, puede ser una fuerza arrolladora incontrolable\nEscuchar el suelo y huele el ambiente para ver con que ritmo viene\nNo critiques, que el agua escucha\nPuede haber rivalidad sino se comparte su cause\nLíquido que lava\nBebe y se cómo el agua\nAcércate a la orilla y espera\nNo es fácil cruzarlos así que apégate al plan\nHaz puentes para cruzarlos"
       },
       {
@@ -961,395 +907,591 @@
         text: "Dispositivo electrónico portátil\nRecibir la llamada\nNumero privado\nRadios frecuencias conectadas\nAntenas que recepcionan\nEl smartphone, el teléfono inteligente\nUna computadora pequeña\nPantalla táctil de alta resolución\nInternet de alta velocidad 4G y 5G\nNativos tecnológicos\nExtensión del cuerpo\nGPS\nHiper conectividad\nVivir a través de la pantalla"
       },
       {
-        id: "mate", title: "Mate", image: "",
+        id: "mate",
+        title: "Mate",
+        image: "",
         text: "ruido de mate\nCaá Yarí, cazadora cuidadora de la yerba mate\nregalo del cielo y la nube\nsímbolo de hospitalidad, amistad y union\nbebida energética y antioxidante natural, compañera de soledades y grupos\ntómalo antes de empezar la jornada o cuando necesitas salir a luchar\nyerba que empuja hacia arriba\nbebida de meditacion y contemplacion\nsabor amargo y mineralizante\nda presencia y levanta el espíritu\nengaña el estómago vacío\ndonde el ritual es instantáneo\npequeña adicción de poder\nconfianza y hermandad, orgullo nacional"
       },
       {
-        id: "abuelos", title: "Abuelos", image: "",
+        id: "abuelos",
+        title: "Abuelos",
+        image: "",
         text: "avu abus, cariñosamente\nantepasados que transmitieron sus herencias, de dolores y culturales\norigenes\nlos que velan por sus nietos\naquellos que empezaron el camino\nuna brecha generacional\nsabiduria ancestral\nlos que ya la vivieron y tratan de aconsejarnos con los limites o contradicciones que tengan\nrigidos pero firmes\nlos que necesitan de nuestros cuidados\nconocer el pasado para entender el presente\nde donde vienen las tradiciones de la familia\nlo que nos recuerda de donde somos\nel legado\nlos que fundaron la familia"
       },
       {
-        id: "perros", title: "perros", image: "",
+        id: "perros",
+        title: "perros",
+        image: "",
         text: "can i\nlos menos temerosos, los que se acercan\ndivertirse con juegos y en compania\nlos que escuchan lejos\nlobos extintos domesticados\nde insulto a mascota\ngrunido de advertencia\nel que muestra los dientes y colmillos\nel perro familiar, el perro pila, el perro negro\nlealtad y compañerismo\nrastreador\nel que acompaña en los caminos\njerarquias\nlos que acompañan en la caza, guardia y la guerra\nojos de perro\nque defiende al grupo\naventuras\ninocente\namigo"
       },
       {
-        id: "tren-roca", title: "Tren Roca", image: "",
+        id: "tren-roca",
+        title: "Tren Roca",
+        image: "",
         text: "El ferrocarril de zona sur\nestacion de tren como checkpoint\nViajar temprano cuando todavía está oscuro\nEl golpe con las vías y el balanceo que te duerme o te tira\nGente apretada, mochilas y carteras, caras de sueño y de ir laburo\nCruzar el conurbano, pasar por estaciones que son memoria y mini fronteras\nEl ramal que te lleva a tu municipio\nCaminar por el andén apurado\nEsperar que llegue, calcular el tiempo\ntransporte salvador de tiempo\npuede haber corte de vias por accidente o suicidios\nel fondo en movimiento se vuelve nostalgico desde la ventanilla\ntransporte que hacerca a miles de vidas todos los días\nLlegar a Constitución o volver al barrio\nEl tren que une y separa,\nque marca un ritmo de velocidad\ncambios del destino de la vida"
       },
       {
-        id: "comer", title: "Comer", image: "",
+        id: "comer",
+        title: "Comer",
+        image: "",
         text: "Sentarse a la mesa, llenar el plato, el ruido de los cubiertos\ncuando el estomago aprieta y lo calma saciar ese hambre\nCocinar con lo que hay en la heladera,\nestirar el guiso para que alcance para uno más\nsobremesa donde se arregla o divide el mundo, mientras se limpia lo que quedo en el plato\nSoberanía alimentaria, es lo que nos falta\nNutrir el cuerpo para seguir andando,\ncon la panza vacía no se piensa, no se aguanta ni se pelea\nCompartir el alimento como el primer acto real de comunidad."
       },
       {
-        id: "cagar", title: "Cagar", image: "",
+        id: "cagar",
+        title: "Cagar",
+        image: "",
         text: "El alivio más humano, democrático y terrenal de todos\nCerrar la puerta del baño y dejar afuera por cinco minutos las exigencias del mundo\nSoltar lo que ya no nutre, lo que pesa, lo que fermenta y te intoxica por dentro\nEse momento de privacidad\nQuedarse mirando los azulejos, pensando en nada o en silencio\nLimpiar el organismo y la cabeza de todo lo que sobra y necesita ser evacuado\nSalir más liviano\ndejar un peso del cuerpo\ncuando cagas y te despabilas"
       },
       {
-        id: "fernet-y-cinzano", title: "Fernet y Cinzano", image: "",
+        id: "fernet-y-cinzano",
+        title: "Fernet y Cinzano",
+        image: "",
         text: "El vermú de la tarde con soda y rodaja de algun citrico, y el amargo de la noche\nHierbas maceradas, el hielo, en un vaso largo de vidrio\nLa medida justa entre lo dulce y lo amargo, calculada a ojo por el que sabe preparar\nEl ritual de armar la jarra entre todos en la previa, con algun asado o la sobremesa\nUn puente vivo entre la tradición del abuelo en el club y el brindis con los pibes\nAliviar el peso de la semana, desatar la risa y brindar por los que están y por los que faltan."
       },
       {
-        id: "cerveza-y-vino", title: "Cerveza y Vino", image: "",
+        id: "cerveza-y-vino",
+        title: "Cerveza y Vino",
+        image: "",
         text: "Fermentos antiguos de la tierra, el grano y la uva trabajados por el tiempo\nLo fresco de la birra helada en la vereda, cuando baja el sol o en una sombra\nEl tinto en la mesa del domingo, manchando el mantel y soltando la charla espontanea\nEl pico de la botella que pasa de mano en mano sin protocolos\nCelebrar la juntada, bajar las defensas y decir lo que se calla\nCompartir el fruto de la viña y la cebada como excusa para relajar del laburo."
       },
       {
-        id: "gaseosa", title: "Gaseosa", image: "",
+        id: "gaseosa",
+        title: "Gaseosa",
+        image: "",
         text: "El burbujeo dulce que pica en la garganta al primer trago\nEl lujo barato de la mesa, el envase retornable llevado bajo el brazo desde el almacén\nAzúcar, gas y color en medio de la rutina\nRefrescar el mediodía pesado, acompañar el sánguche en el descanso del laburo\nLa botella de dos litros en el centro de la mesa familiar\nPequeño gusto popular"
       },
       {
-        id: "familia", title: "Familia", image: "",
+        id: "familia",
+        title: "Familia",
+        image: "",
         text: "El primer territorio que nos toca habitar, con sus luces, sus sombras y sus mandatos\nLa sangre que tira y los vínculos que se construyen a fuerza de convivir y aguantarse\nLa mesa larga de los cumpleaños, los viejos consejos repetidos y las discusiones de siempre Donde se aprende a querer, a chocar,o a odiar o a poner límites y quizas perdonar\nEl refugio al que se vuelve cuando afuera esta la tormenta\nSostenerse entre los propios sin dejar que te encierren en lo que esperan de vos."
       },
       {
-        id: "amigos", title: "Amigos", image: "",
+        id: "amigos",
+        title: "Amigos",
+        image: "",
         text: "La familia que elegís libremente en el camino de la vida\nLos que conocen tus miserias, tus mañas y tus caídas, e igual te hacen la segunda\nRisas que curan cualquier mal día, códigos sin necesidad de explicaciones\nEstar ahí en las malas sin que nadie te lo pida, con un mate o un silencio compartido\nEl sostén horizontal que te salva de la soledad y te recuerda quién sos\nCuidar esos lazos como el tesoro más real que tenemos.\nhoy dia es dificil sostener las amistades, es un privilegio poseer una y por eso hay que cuidar los amigos que nos quedan\nel poder de la amistad contra el mundo"
       },
       {
-        id: "padre", title: "Padre", image: "",
+        id: "padre",
+        title: "Padre",
+        image: "",
         text: "La figura que enseña con el ejemplo, con el trabajo o incluso con su ausencia\nEl peso del apellido, el oficio heredado o el camino propio que hay que abrirse a los golpes\nLas palabras justas, los silencios largos y esa forma de cuidar sin decir demasiado\nAprender a mirarlo ya no como un gigante, sino como un hombre con sus límites, sus miedos y su historia\ncuando dejamos de idealizar con nuestro padre y lo vemos como un humano\nel que sacrifico a sus hijos en pos de sus sueños\nSoltar lo que lastima y rescatar lo que sirve\nHacer las paces con la raíz para poder caminar firme por tu cuenta.\nentender que nosotros venimos de el pero para entender lo que heredamos\ncastrar a nuestro padre para independizarnos\nel que cargo con gran parte del peso de la familia"
       },
       {
-        id: "madre", title: "Madre", image: "",
+        id: "madre",
+        title: "Madre",
+        image: "",
         text: "El primer latido que escuchamos, la entrega sin medida desde antes de nacer\nLa que multiplica el plato cuando falta y cura con la sola presencia\na veces controladora por demas\nla que carga con la familia por encima de si misma\nla que dejo su cordura para cuidar de los hijos\no tambien la que enfermo a sus hijos\nFuerza silenciosa que sostiene el mundo desde adentro cuando todo parece derrumbarse\nEl ojo que adivina si estás triste aunque digas que está todo bien\nEl amor que te forma, te protege y después tiene el coraje de soltarte para que seas vos."
       },
       {
-        id: "gatos", title: "Gatos", image: "",
+        id: "gatos",
+        title: "Gatos",
+        image: "",
         text: "Astutos, independientes, guardianes nocturnos los rincones\nEn el antiguo Egipto eran sagrados, protectores del hogar y de los graneros frente a las plagas Caminan sin hacer ruido, observan desde lo alto y eligen a quién acercarse\nNo obedecen amos ni se venden por comida; negocian convivencia y cariño en sus propios términos\na todos nos ven como gatos gigantes y torpes\nson muy graciosos, y expresivos, incluso en su indiferencia\ntan graciles y elegantes\ntenemos el privilegio de habitar el mismo espacio con semejantes bichos nabos y hermosos\nEl ronroneo que calma la ansiedad, la siesta al sol en la ventana\nLa dignidad de ser libres incluso viviendo adentro de cuatro paredes."
       },
       {
-        id: "zuko", title: "Zuko", image: "",
+        id: "zuko",
+        title: "Zuko",
+        image: "",
         text: "El príncipe desterrado con la cicatriz marcada a fuego en el rostro\nCargar sobre los hombros con el mandato cruel de un padre y el peso de una nación en guerra Buscar el honor afuera, persiguiendo fantasmas y metas que no te pertenecen\nCaer, enfermarse de tanta ira y tener que empezar de cero en el barro, o sirviendo té\nAprender a escuchar la voz serena que te invita a mirar hacia adentro\nDescubrir que la verdadera fuerza no nace del odio, sino del coraje de elegir tu propio camino."
       },
       {
-        id: "duelo", title: "Duelo", image: "",
+        id: "duelo",
+        title: "Duelo",
+        image: "",
         text: "Aprender a caminar todos los días con el hueco físico que deja lo que ya no está\nLlorar lo perdido, atravesar el silencio pesado de la casa y la bronca por lo injusto\nLos objetos que quedan quietos, los mensajes que ya no llegan, el tiempo que parece detenerse No apurar la herida ni taparla para cumplir con los demás; darle espacio a la memoria para que decante\nHonrar lo vivido y lo compartido hasta que el recuerdo deje de desgarrar y empiece a acompañar.\naquello con lo que se aprende a convivir"
       },
       {
-        id: "patologizacion", title: "Patologización", image: "",
+        id: "patologizacion",
+        title: "Patologización",
+        image: "",
         text: "Ponerle una etiqueta médica a la angustia lógica que produce vivir en un mundo injusto y acelerado\nConvertir el cansancio extremo, la tristeza o la rebeldía en un trastorno individual\nRecetar pastillas para tapar lo que en realidad pide descanso, abrazo y cambio colectivo\nHacerte creer que el problema está adentro de tu cerebro y no afuera en las condiciones de vida No estás roto por sentir dolor frente a la crueldad cotidiana\nNombrar el malestar con claridad sin dejar que te encierren en un diagnóstico."
       },
       {
-        id: "pesadillas", title: "Pesadillas", image: "",
+        id: "pesadillas",
+        title: "Pesadillas",
+        image: "",
         text: "Lo que oprime el pecho en mitad de la noche\nuna sombra pesada que se sienta sobre el pecho del que duerme\nLos miedos, las deudas y las broncas que reprimís de día salen a hablar mientras dormís\nSudor frío, despertar agitado en la oscuridad, el corazón golpeando contra las costillas\nconfrontar lo que nos perturba hasta ganarles por cansancio\nlo que habre la valvula descompresora\nMirar de frente al monstruo del sueño para entender qué te está avisando y quitarle poder en la vigilia."
       },
       {
-        id: "suenos", title: "Sueños", image: "",
+        id: "suenos",
+        title: "Sueños",
+        image: "",
         text: "El territorio libre e ingobernable donde no llegan los relojes, las deudas ni los patrones\nImágenes que mezclan el pasado, los deseos ocultos y lo que está por venir\nVolar sobre el barrio, reencontrarse con los que se fueron, cruzar puertas imposibles\nSoñar despierto en el viaje en tren para imaginar otra vida posible\ndonde podemos practicar lo que parece imposible\nlugar en que se conecta con el mas alla\nterreno que hay que defender para que no nos gobierno cuando estamos despierto\nCuidar lo que soñás mientras dormís y mientras caminás, porque ahí nace el impulso para transformar la realidad."
       },
       {
-        id: "el-septimo-sello", title: "El Séptimo Sello", image: "",
+        id: "el-septimo-sello",
+        title: "El Séptimo Sello",
+        image: "",
         text: "El caballero que vuelve agotado de la guerra y encuentra su tierra arrasada por la peste\nDesafiar a la Muerte a una partida de ajedrez en la orilla fría de la playa\nGanar tiempo jugada a jugada, hacer preguntas profundas aunque nadie responda desde el cielo La lucidez de mirar el final de frente sin bajar los brazos ni perder la ternura\ncuando miras de frente al destino y podes llegar a un acuerdo\ncada segundo es eterno ahora\nEncontrar sentido en compartir un cuenco de leche y frutillas frescas antes de que termine la partida."
       },
       {
-        id: "el-gato-con-botas", title: "El Gato con Botas", image: "",
+        id: "el-gato-con-botas",
+        title: "El Gato con Botas",
+        image: "",
         text: "El cuento popular del gato que no heredó nada pero conquista el mundo a pura astucia y carisma\nCalzarse las botas, afilar la mirada y animarse a enfrentar al poderoso en su propio castillo\nSaber cuándo poner ojitos de gatito y cuándo sacar la espada sin dudar\nSobrevivir a los golpes, gastar las vidas y aprender a valorar la última que queda\nLa audacia del que viene de abajo y se anima a desafiar al rey con ingenio y valentia."
       },
       {
-        id: "demonios", title: "Demonios", image: "",
+        id: "demonios",
+        title: "Demonios",
+        image: "",
         text: "Esas voces internas que te tiran para atrás, los vicios, los rencores y los miedos viejos\nEn la antigüedad eran vistos como espíritus que habitaban entre lo humano y lo divino antes de ser condenados\nNo se vencen negándolos ni fingiendo pureza, sino mirándolos a los ojos y conociendo su nombre Transformar toda esa energía oscura en lucidez, carácter y defensa propia\ncuando conoces sus nombre o quienes son ya hicieron gran parte del pacto con vos\ntambien pueden trabajar para vos pero para eso hay que reconocer cuanto de demonio habita en vos y al mismo tiempo tener un grado alto de sabiduria y humanidad para no sucumbir\nDomar a tus demonios para que caminen al lado tuyo sin manejar el timón."
       },
       {
-        id: "barrio", title: "Barrio", image: "",
+        id: "barrio",
+        title: "Barrio",
+        image: "",
         text: "Las afueras de la ciudad donde la vida real pasa lejos de las postales turísticas\nLa esquina conocida, el almacén de toda la vida, el saludo con el vecino en la vereda\nIdentidad compartida, códigos de calle, paredes pintadas y memoria en cada cuadra\nDonde nadie es un número anónimo porque todos saben de dónde venís\nEl primer círculo de pertenencia, solidaridad y resistencia frente al abandono.\nel lugar donde nace la nostalgia\npara seguir creciendo hay que salir del barrio\nno olvidar de donde venimos"
       },
       {
-        id: "club-de-barrio", title: "Club de barrio", image: "",
+        id: "club-de-barrio",
+        title: "Club de barrio",
+        image: "",
         text: "La cancha de baby fútbol, el buffet, el tablón y los trofeos llenos de polvo\nCorazón social donde se aprende a jugar en equipo, a ganar y a perder\nEspacio que abraza a los pibes y a los viejos del barrio por igual\nResistencia comunitaria frente a los que quieren convertir cada metro cuadrado en negocio privado\nEl orgullo sano de defender los colores de tu cuadra."
       },
       {
-        id: "patio", title: "Patio", image: "",
+        id: "patio",
+        title: "Patio",
+        image: "",
         text: "La baldosa roja baldeada a la tardecita para bajar el calor del verano\nEl parral dando sombra, las macetas de latas y la ropa colgada en la soga\nEse pedazo de cielo propio recortado entre medianeras\nEl mate en la silleta, el perro echado en lo fresco y el olor a tierra mojada\nRefugio íntimo donde el tiempo corre más despacio y la ciudad queda afuera."
       },
       {
-        id: "colectivos", title: "Colectivos", image: "",
+        id: "colectivos",
+        title: "Colectivos",
+        image: "",
         text: "El bondi que frena en la esquina, el boleto, el pasillo apretado en hora pico\nCruzar toda la ciudad mirando vidas ajenas y vidrieras por la ventanilla\nEl roce cotidiano de los cuerpos cansados que van y vuelven del la\nEl recorrido del colectivo que conecta los barrios"
       },
       {
-        id: "moto", title: "Moto", image: "",
+        id: "moto",
+        title: "Moto",
+        image: "",
         text: "Dos ruedas, el motor rugiendo debajo del cuerpo, el viento pegando de frente en el pecho Libertad de esquivar el embotellamiento y abrirse paso solo entre el tránsito\nEquilibrio en movimiento, reflejos afilados en cada segundo y respeto por el asfalto\nSentir el frío, el calor y todos los climas y velocidad en la piel\nAutonomía pura para ir adonde quieras sin depender de horarios ni recorridos ajenos.\nflotar en la ruta\nel chasis es tu cuerpo\nmientras tengas nafta llegas a cualquier lado\nmeditar en el estado flow cuando se une la maquina y el cuerpo"
       },
       {
-        id: "bici", title: "Bici", image: "",
+        id: "bici",
+        title: "Bici",
+        image: "",
         text: "Tracción a sangre, avanzar pedal a pedal con tu propia fuerza física\nEl equilibrio que se aprende de chico a los golpes y no se olvida nunca más\nMoverse liviano, sin gastar un peso, sintiendo el ritmo de la respiración y el latido\nLa calle a escala humana, el viento en la cara y la ciudad sin vidrios de por medio\nLlegar lejos con el impulso constante de tus propias piernas.\nel medio movil que no necesita del sistema\nsolo avanza hacia adelante"
       },
       {
-        id: "avion", title: "Avión", image: "",
+        id: "avion",
+        title: "Avión",
+        image: "",
         text: "El viejo sueño humano de despegar del suelo y desafiar la gravedad\nVer las ciudades volverse maquetas diminutas y los ríos líneas plateadas debajo de las nubes Cruzar océanos y cordilleras, acortar distancias imposibles en pocas horas\nLa perspectiva desde lo alto que te hace ver lo pequeño de los problemas cotidianos\nPartir hacia lo desconocido o volver a casa desde lejos con el corazón acelerado.\nacortar grandes distancias\nel mundo se vuelve un pañuelo"
       },
       {
-        id: "drone", title: "Drone", image: "",
+        id: "drone",
+        title: "Drone",
+        image: "",
         text: "El zumbido mecánico que flota y vigila desde el aire sin ser visto\nOjos electrónicos que sobrevuelan el territorio con precisión fría\nTecnología que puede servir para registrar la belleza de una montaña o para controlar y atacar desde lejos\nLa mirada desde arriba que todo lo observa y todo lo graba\nEstar siempre atento a quién tiene los controles en la mano allá abajo."
       },
       {
-        id: "carpincho", title: "Carpincho", image: "",
+        id: "carpincho",
+        title: "Carpincho",
+        image: "",
         text: "El señor de las hierbas, el roedor más grande del mundo, pacífico, sociable y amante del agua\nLa calma absoluta flotando en la laguna mientras alrededor todo es caos y apuro\nEl símbolo inesperado que recuperó los barrios privados de Nordelta sin tirar un solo tiro\nConvivir sin agredir, habitar el humedal con serenidad imperturbable y dignidad animal Recordarnos que la naturaleza siempre vuelve a reclamar lo que es suyo.\nes el animal que todos aman"
       },
       {
-        id: "chingolo", title: "Chingolo", image: "",
+        id: "chingolo",
+        title: "Chingolo",
+        image: "",
         text: "El pajarito criollo de copete gris y canto limpio en cada patio y cada cable\nSencillo, cercano, siempre presente sin pedir permiso\nSegún la leyenda popular, lleva en sus patitas el recuerdo de haber estado preso, por eso avanza saltando cortito\nLa belleza de lo humilde que no necesita plumas exóticas para hacerse oír\nCantar temprano anunciando la mañana en el barrio con alegría sencilla.\nescucharlo nos recuerda que estamos en el barrio o no hay peligro cerca"
       },
       {
-        id: "hornero", title: "Hornero", image: "",
+        id: "hornero",
+        title: "Hornero",
+        image: "",
         text: "El ave nacional, arquitecto paciente del barro, la paja y el rocío\nTrabajar en pareja, amasando tierra y agua hasta levantar su casa redonda con puerta al costado No le teme al viento ni a la lluvia porque construye con fundamento y paciencia\nmientras nosotros nosotros nos creemos la gran cosa el si tiene su propia casa\nSímbolo del esfuerzo honesto, el oficio y el hogar propio hecho a pulmón\nConstancia cotidiana para levantar tu propio refugio en medio de la intemperie."
       },
       {
-        id: "zorzal-y-calandria", title: "Zorzal y Calandria", image: "",
+        id: "zorzal-y-calandria",
+        title: "Zorzal y Calandria",
+        image: "",
         text: "Dos cantores libres del monte y la llanura que no aceptan cadenas\nEl zorzal que anuncia el amanecer con melodía limpia y profunda; la calandria que imita todos los cantos y muere de tristeza si la enjaulan\nLa expresión auténtica que no soporta el encierro ni la domesticación\nVoz propia que nace de la libertad y del territorio abierto\nCantar porque sí, por pura alegría de estar vivo.\nsi los escuchas es que llegaste vivo al amanecer\nes un privilegio poder escucharlos, agradece tu existencia"
       },
       {
-        id: "pirincho", title: "Pirincho", image: "",
+        id: "pirincho",
+        title: "Pirincho",
+        image: "",
         text: "Despeinado, inquieto, siempre en bandada haciendo barullo en los árboles\nAnuncia los cambios de tiempo y las lluvias con su vuelo desfachatado y su grito curioso\nNo le importa la elegancia ni las poses, le importa andar en grupo y cuidarse entre todos\nLa gracia de lo desprolijo, lo espontáneo y lo comunitario\nEspíritu libre que se ríe de las formalidades y disfruta el momento.\nsi ves un pirincho y aprende de el a ser vos mismo sin tener verguenza"
       },
       {
-        id: "insectos-de-barrio", title: "Insectos de barrio", image: "",
+        id: "insectos-de-barrio",
+        title: "Insectos de barrio",
+        image: "",
         text: "Hormigas cargando hojas en fila infinita, bichos bolita bajo la piedra húmeda, grillos cantando en la noche\nLos trabajadores invisibles que limpian la tierra y sostienen el equilibrio de la vida\nPequeños, persistentes, organizados sin necesidad de jefes ni capataces\nRecordatorio de que la vida late hasta en la grieta más seca de la vereda\nLa fuerza imparable de lo diminuto cuando actúa en conjunto.\nhoy dia se ven pocos\ntambien son parte de nuestra infancia\nrespeta la creacion mas diminuta del universo"
       },
       {
-        id: "plantas-de-hogar", title: "Plantas de hogar", image: "",
+        id: "plantas-de-hogar",
+        title: "Plantas de hogar",
+        image: "",
         text: "El potus colgado en la cocina, el malvón en el balcón, la suculenta resistiendo en la ventana\nVida verde que aguanta y crece adentro del cemento del departamento\nRegarlas segun la necesidad de cada una, sacarles las hojas secas, verlas brotar despacio en silencio\nCuidar algo vivo te enseña paciencia, observación y presencia\nson las nuevas mascotas."
       },
       {
-        id: "plantas-nativas", title: "Plantas nativas", image: "",
+        id: "plantas-nativas",
+        title: "Plantas nativas",
+        image: "",
         text: "El ceibo, el espinillo, la pasionaria, las hierbas que crecieron acá mucho antes de que llegara nadie\nAdaptadas al suelo, al viento y a las mariposas propias de esta tierra\nNo necesitan cuidados artificiales ni venenos porque pertenecen al lugar\nMemoria que resiste el avance y a las especies invasoras\nVolver a las raíces propias para crecer con fuerza."
       },
       {
-        id: "montana", title: "Montaña", image: "",
+        id: "montana",
+        title: "Montaña",
+        image: "",
         text: "Masa de piedra antigua que toca las nubes y guarda el silencio de los siglos\nNo se sube corriendo; se pide permiso antes y un paso firme, respiración medida, peso en la espalda y respeto\nCada metro ganado abre una vista más amplia del horizonte y te ordena la cabeza\nFrío que despeja y hela, viento que prueba el carácter y calor abrazador\nLa cima llega para el que sabe sostener el paso sin apurarse.\nlo importante es transitarla con agradecimiento\ncada uno encuentra su ritmo de vida"
       },
       {
-        id: "mar", title: "Mar", image: "",
+        id: "mar",
+        title: "Mar",
+        image: "",
         text: "Inmensidad salada en movimiento eterno\nOlas que rompen, limpian la orilla y vuelven a empezar una y otra vez\nFuerza indomable que guarda misterios en lo profundo y no se deja domesticar\nMirar el horizonte abierto y sentir lo inmenso de la vida\nEll mar como la madre de todos\nLa vida misma hecha inmensidad\nDejar que el agua salada se lleve lo viejo y traiga aire nuevo."
       },
       {
-        id: "monte", title: "Monte", image: "",
+        id: "monte",
+        title: "Monte",
+        image: "",
         text: "Espesura de espinas, sombra fresca, senderos cerrados que solo conoce el que camina atento Territorio indómito donde la naturaleza se defiende sola sin pedir permiso\nRefugio histórico de los que no se dejaron someter por el patrón ni el imperio\nOlor a tierra seca, a jarilla, a humo y a madera vieja\nEntrar al monte con respeto y en silencio para escuchar lo que tiene para decir."
       },
       {
-        id: "bosque", title: "Bosque", image: "",
+        id: "bosque",
+        title: "Bosque",
+        image: "",
         text: "árboles con raíces entrelazadas bajo la oscuridad de la tierra\nLo que parece individual está conectado y se alimenta abajo\nSombra profunda, humedad de hongos y vida en cada rama\nfuerza del conjunto que frena el viento y protege el suelo\nSostenerse entre pares como los árboles en el bosque para aguantar las tormentas."
       },
       {
-        id: "campo", title: "Campo", image: "",
+        id: "campo",
+        title: "Campo",
+        image: "",
         text: "Llanura extendida hasta donde alcanza la vista, sin paredes que frenen el viento\nTierra fértil que da el alimento cuando se la trabaja\nEl horizonte abierto, el silbido del pasto y el cielo inmenso lleno de estrellas\nla que trabajan todos los días y quienes la acaparan como negocio"
       },
       {
-        id: "oligarcas", title: "Oligarcas", image: "",
+        id: "oligarcas",
+        title: "Oligarcas",
+        image: "",
         text: "el privilegio de unos pocos que se creen dueños del país\nFamilias que acumularon tierra por herencia de sangre y despojo histórico\nMiran al pueblo desde arriba como si la nación fuera su estancia privada\nQuieren exenciones de reyes y que los trabajadores paguen toda la cuenta\nEl poder concentrado en pocas manos que frena el desarrollo y la dignidad de todos.\nsi cazamos la cabeza de unos pares, el resto de ellos va tener que ceder"
       },
       {
-        id: "militares", title: "Militares", image: "",
+        id: "militares",
+        title: "Militares",
+        image: "",
         text: "Botas, uniformes y obediencia ciega al servicio de los más poderosos\nLa fuerza armada usada para vigilar, reprimir y disciplinar al propio pueblo\nMemoria oscura de golpes, censura, desapariciones y terror en nuestras tierras\nLa violencia institucionalizada que intenta imponer el silencio de los luchadores\nNunca más al autoritarismo que calla las voces y entrega la soberanía."
       },
       {
-        id: "musk", title: "Musk", image: "",
+        id: "musk",
+        title: "Musk",
+        image: "",
         text: "El millonario que juega a colonizar Marte mientras precariza y despide en la Tierra\nredes sociales compradas a capricho y promesas de futuro para unos pocos elegidos\nEl mesías tecnológico del capital que compra opiniones, satélites y gobiernos\nMucho ruido espacial para tapar la vieja explotación de siempre\nNo confundir juguetes caros con progreso humano."
       },
       {
-        id: "zuckerberg", title: "Zuckerberg", image: "",
+        id: "zuckerberg",
+        title: "Zuckerberg",
+        image: "",
         text: "El dueño de las vidrieras digitales donde regalamos nuestra atención, nuestros vínculos y nuestros datos\nAlgoritmos diseñados fría y calculadamente para engancharte, enojarte y aislarte\nConvertir la amistad y la vida cotidiana en mercancía publicitaria\nUna sonrisa robótica que todo lo mide y lo monetiza\nRecuperar el encuentro cara a cara fuera de su negocio."
       },
       {
-        id: "peter-thiel", title: "Peter Thiel", image: "",
+        id: "peter-thiel",
+        title: "Peter Thiel",
+        image: "",
         text: "El arquitecto silencioso de la vigilancia digital y el nuevo tecnofeudalismo\nFinanciar sombras, acumular datos masivos y despreciar abiertamente la democracia\nEl poder que no da la cara en público pero mueve los hilos desde las sombras\nIdeología donde los seres humanos son apenas estadísticas descartables"
       },
       {
-        id: "trump", title: "Trump", image: "",
+        id: "trump",
+        title: "Trump",
+        image: "",
         text: "El magnate convertido en caudillo del rencor, el muro y el espectáculo\nLa política reducida a reality show donde gana el que grita e insulta más fuerte\nUsar el miedo al distinto y al migrante para proteger el bolsillo de los multimillonarios\nEl rostro vulgar de la reacción cuando siente que pierde terreno."
       },
       {
-        id: "sionistas", title: "Sionistas", image: "",
+        id: "sionistas",
+        title: "Sionistas",
+        image: "",
         text: "Ideología colonial que justifica el despojo, el muro, el apartheid y la limpieza de un pueblo Confundir deliberadamente una identidad religiosa con un proyecto militar y expansionista Impunidad internacional frente al sufrimiento ajeno y el bombardeo cotidiano\nLa maquinaria de ocupación que niega el derecho a existir del otro\nSolidaridad activa con los pueblos que resisten el colonialismo y defienden su tierra."
       },
       {
-        id: "albanil", title: "Albañil", image: "",
+        id: "albanil",
+        title: "Albañil",
+        image: "",
         text: "Levantar pared sobre pared bajo el sol rajante del mediodía o el frío de la mañana\nManos curtidas de cal, cemento, arena y ladrillo\nConstruir las casas y los edificios donde viven otros mientras la propia cuesta el doble\nSaber hacer con oficio, plomada, y esfuerzo físico real\nSin los que mezclan el pastón y ponen el cuerpo, ninguna ciudad se mantiene en pie.\nSon los arquitectos de nuestros barrios"
       },
       {
-        id: "empleado-de-comercio", title: "Empleado de comercio", image: "",
+        id: "empleado-de-comercio",
+        title: "Empleado de comercio",
+        image: "",
         text: "Ocho o diez horas parado detrás del mostrador\nSostener el ritmo de las ventas mientras el sueldo apenas alcanza\nAguantar el malhumor ajeno y la presión del encargado con paciencia profesional\nEl engranaje cotidiano que sostiene el consumo cada vez mas recesivo\nTrabajadores que merecen descanso, respeto, francos y salario digno."
       },
       {
-        id: "rappi", title: "Rappi", image: "",
+        id: "rappi",
+        title: "Rappi",
+        image: "",
         text: "La mochila cuadrada en la espalda, pedaleando bajo la lluvia o el sol rajante\nTrabajar para una aplicación sin jefe visible pero controlado por un algoritmo implacable\nSin obra social, sin seguro, jugándosela en cada esquina por unos pesos\nLa nueva cara de la precarización laboral disfrazada de \"ser tu propio jefe\"\nvolver a organizarse en la calle y en las esquinas para conquistar derechos básicos."
       },
       {
-        id: "jubilados", title: "Jubilados", image: "",
+        id: "jubilados",
+        title: "Jubilados",
+        image: "",
         text: "Toda una vida de aportes y laburo para terminar peleando por los remedios y la comida\nLos miércoles frente al Congreso, poniendo el cuerpo con dignidad ejemplar\nMemoria viva de las luchas pasadas que no se resigna\nQuienes construyeron el país con sus manos merecen vejez tranquila, cuidado y respeto Defender a los jubilados hoy es defender nuestro propio futuro."
       },
       {
-        id: "discapacitados", title: "Discapacitados", image: "",
+        id: "discapacitados",
+        title: "Discapacitados",
+        image: "",
         text: "Cuerpos diversos que desafían todos los días un mundo capacitista\nLa dignidad de exigir autonomía, accesibilidad, trabajo y derechos plenos\nMostrar que la verdadera discapacidad está en una sociedad que excluye y apura\nNadie se salva solo cuando se trata de hacer lugar real para todos."
       },
       {
-        id: "comunidad-trans", title: "Comunidad trans", image: "",
+        id: "comunidad-trans",
+        title: "Comunidad trans",
+        image: "",
         text: "Existir con valentía en un mundo que intenta negar tu nombre, tu identidad y tu cuerpo Conquistar derechos a fuerza de organización, calle y memoria\nred de cuidado mutuo\nstone wall mas vigente que nunca\nLa libertad de habitar el propio cuerpo sin pedir permiso"
       },
       {
-        id: "universidad", title: "Universidad", image: "",
+        id: "universidad",
+        title: "Universidad",
+        image: "",
         text: "Aulas abiertas, apuntes fotocopiados, mate en los pasillos y debate\nEl sueño cumplido del hijo del trabajador llegando al título profesional\nConocimiento público, gratuito y de calidad al servicio de las necesidades del pueblo\nDefenderla en la calle cada vez que quieren recortarla, arancelarla o cerrarla\nmovilidad social que permite otra perspectiva de vida\nLa herramienta colectiva que abre cabezas, iguala oportunidades y transforma destinos."
       },
       {
-        id: "pueblos-originarios", title: "Pueblos originarios", image: "",
+        id: "pueblos-originarios",
+        title: "Pueblos originarios",
+        image: "",
         text: "Los primeros habitantes de estas tierras, guardianes milenarios de la lengua y el territorio\nCinco siglos resistiendo el saqueo, el desmonte, y el olvido oficial\nEntender que no somos dueños de la naturaleza, sino una parte más de ella\nLa memoria profunda que sigue viva en los nombres de los ríos, los cerros y el territorio\nEscuchar su sabiduría ancestral para aprender a cuidar nuestra historia"
       },
       {
-        id: "asamblea-barrial", title: "Asamblea barrial", image: "",
+        id: "asamblea-barrial",
+        title: "Asamblea barrial",
+        image: "",
         text: "Juntarse en la plaza, en la esquina cuando la crisis aprieta y la bronca sube\nTomar la palabra por turnos, escucharse entre vecinos y decidir entre todos\nDemocracia directa sin intermediarios, sin punteros ni bajadas de línea\nCuando el Estado se borra, el barrio se organiza para sostener la olla y la calle\nEl poder real empieza cuando nos reconocemos entre pares."
       },
       {
-        id: "sindicatos", title: "Sindicatos", image: "",
+        id: "sindicatos",
+        title: "Sindicatos",
+        image: "",
         text: "La herramienta histórica de los laburantes para negociar de igual a igual frente al patrón\nCuando los conducen las bases y hay democracia interna, son fuerza imparable de conquista social\nhay que barrer a la burocracia sindical\nLa unión hace la fuerza: uno solo es vulnerable y reemplazable, organizados somos clase\nEl convenio colectivo, el derecho a huelga y la solidaridad entre gremios\nRecuperar los sindicatos para que respondan siempre a los trabajadores y nunca a la patronal."
       },
       {
-        id: "partidos-politicos", title: "Partidos políticos", image: "",
+        id: "partidos-politicos",
+        title: "Partidos políticos",
+        image: "",
         text: "Herramientas de organización de ideas y proyectos para disputar el rumbo del país\nCuando se llenan de militancia honesta, transforman la realidad; cuando se vacían, son sellos de goma\nLa política como compromiso colectivo frente al individualismo del \"sálvese quien pueda\"\nDiscutir el programa, construir mayoría y no regalarle la cancha a los mismos de siempre Participar y organizarse para que otros no decidan tu vida por vos."
       },
       {
-        id: "bandera-de-malvinas-en-el-mundial", title: "Bandera de Malvinas en el mundial", image: "",
+        id: "bandera-de-malvinas-en-el-mundial",
+        title: "Bandera de Malvinas en el mundial",
+        image: "",
         text: "el partido contra los ingleses fue nuestra final\nMemoria soberana que no se negocia\nEl recuerdo de los pibes que fueron a Malvinas lo llevamos en el pecho\nuna bandera que que sacudio al mundo y les hizo saber a todos, que las malvinas son y seran argentinas\nMalvinas siempre presentes en cada rincón donde lata un corazón argentino."
       },
       {
-        id: "el-agua-vale-mas-que-el-oro", title: "El agua vale más que el oro", image: "",
+        id: "el-agua-vale-mas-que-el-oro",
+        title: "El agua vale más que el oro",
+        image: "",
         text: "pueblo en lucha frente al saqueo de la megaminería\nNingún metal precioso sirve si envenenan los ríos con cianuro y secan los glaciares\nLa vida, los cultivos y los bienes comunes por encima de la ganancia de las corporaciones Pueblos enteros cortando rutas en la montaña para defender el futuro de nuestros rios\nCuidar el agua es cuidar la existencia misma."
       },
       {
-        id: "bregman", title: "Bregman", image: "",
+        id: "bregman",
+        title: "Bregman",
+        image: "",
         text: "La voz firme y filosa que no se achica ni en el recinto ni en la movilización\nCoherencia de años acompañando cada reclamo obrero, estudiantil y de derechos humanos Decir las verdades incómodas frente a los poderosos sin bajar la mirada\nLa izquierda que planta bandera, debate con argumentos y no negocia principios\nFirmeza y claridad para defender siempre a los de abajo.\nla que nos enorgullece que represente a los de abajo"
       },
       {
-        id: "silvestri", title: "Silvestri", image: "",
+        id: "silvestri",
+        title: "Silvestri",
+        image: "",
         text: "La mirada aguda y crítica sobre el territorio, los ríos, las ciudades y nuestra cultura\nPensar el espacio que habitamos más allá de los mapas oficiales y las postales\nDesarmar mitos históricos para entender cómo se construyó nuestro paisaje social\nLa investigación intelectual comprometida con la realidad concreta\nAprender a leer el territorio con ojos propios y sin ingenuidad."
       },
       {
-        id: "hegel", title: "Hegel", image: "",
+        id: "hegel",
+        title: "Hegel",
+        image: "",
         text: "El filósofo de la dialéctica: nada está quieto para siempre, todo avanza por contradicción y superación\nLa lucha por el reconocimiento entre el amo y el esclavo como motor de la historia\nEntender que la realidad es un movimiento vivo donde lo viejo choca con lo nuevo\nPensar la totalidad para no quedarse atrapado en una foto fija o en una verdad a medias Comprender las tensiones internas para poder transformarlas."
       },
       {
-        id: "nujabes-lofi", title: "Nujabes/Lofi", image: "",
+        id: "nujabes-lofi",
+        title: "Nujabes/Lofi",
+        image: "",
         text: "Beats suaves con textura de vinilo gastado, piano melancólico y sonido de lluvia de fondo\nMúsica para bajar las revoluciones, estudiar de noche o mirar por la ventana del tren\nEl legado japonés del hip hop instrumental que abraza el alma sin necesidad de palabras Encontrar belleza en la imperfección y calma en medio del ruido urbano\nUn refugio sonoro para ordenar los pensamientos y descansar la mente."
       },
       {
-        id: "ratm", title: "RATM", image: "",
+        id: "ratm",
+        title: "RATM",
+        image: "",
         text: "guitarras como sirenas de alarma y rimas como martillos\nFuria contra el racismo, el imperialismo y la maquinaria del capital\n\"No haré lo que me digas\": el grito colectivo\nArte combativo que no se vende, no se domestica y apunta directo al poder\nTransformar la bronca acumulada en potencia"
       },
       {
-        id: "milo-j", title: "Milo J", image: "",
+        id: "milo-j",
+        title: "Milo J",
+        image: "",
         text: "el pibe de Morón con alma vieja, mirada seria y voz profunda\nCruzar el folklore, el tango y el ritmo urbano sin perder la raíz del barrio\nLetras que hablan de memoria, de amor, de identidad y la muerte con sensibilidad\nPoesía joven que honra de dónde viene y quiénes estuvieron antes."
       },
       {
-        id: "duki", title: "Duki", image: "",
+        id: "duki",
+        title: "Duki",
+        image: "",
         text: "De las batallas de plaza en el Quinto Escalón a llenar estadios\nEl símbolo de una generación que se abrió camino a fuerza de autogestión y hambre de gloria Mantener el código de los amigos y la lealtad cuando llegás a lo más alto\ntrap argentino que rompió todas las fronteras\nCreer en tu propia movida hasta hacerla realidad."
       },
       {
-        id: "el-noba-y-l-gante", title: "El Noba y L-Gante", image: "",
+        id: "el-noba-y-l-gante",
+        title: "El Noba y L-Gante",
+        image: "",
         text: "Cumbia 420 nacida en la esquina con una compu vieja y un micrófono barato\nLa voz cruda, directa y alegre de los pibes de barrio que nunca salían en la tele\nOrgullo villero, caravana de motos, cortes de calle y fiesta con respeto\nsiempre de frente, con humildad pero sabiendo lo que valemos\nEl Noba siempre presente en el rugido de cada escape en el conurbano"
       },
       {
-        id: "luca-prodan", title: "Luca Prodan", image: "",
+        id: "luca-prodan",
+        title: "Luca Prodan",
+        image: "",
         text: "el pelado italiano escapando de Europa para encontrar su verdadero lugar en Hurlingham y el Abasto\nGinebra, reggae, post-punk y poesía directa al hueso\nRomper toda solemnidad del rock nacional con humor, calle y verdad brutal\nla libertad de ser uno mismo hasta el final\nEspíritu indomable que sigue vivo en cada esquina y cada remera gastada."
       },
       {
-        id: "sandro", title: "Sandro", image: "",
+        id: "sandro",
+        title: "Sandro",
+        image: "",
         text: "El Gitano de Banfield, sensualidad y entrega física en el escenario\nDe los primeros en hacer rock en castellano hasta conquistar el corazón de toda\nAmérica\nnuestro elvis sudamericano\nLa rosa roja, la bata de seda y el corazón latiendo\nCarisma que nació en el sur y se volvió leyenda eterna\nVivir con pasión desbordante hasta el último aliento."
       },
       {
-        id: "leo-mattioli", title: "Leo Mattioli", image: "",
+        id: "leo-mattioli",
+        title: "Leo Mattioli",
+        image: "",
         text: "León Santafesino, cantándole al amor y al desamor con el alma en la mano\nCumbia romántica que suena en el auto, en el taller mecánico y en el baile\nSensibilidad masculina sin miedo a mostrar la herida, el llanto ni el sentimiento\nUna voz rasposa y cálida que sigue acompañando\nSentir profundo y cantar desde las entrañas."
       },
       {
-        id: "esperando-la-carroza", title: "Esperando la carroza", image: "",
+        id: "esperando-la-carroza",
+        title: "Esperando la carroza",
+        image: "",
         text: "Mamá Cora perdida y la familia peleando por las apariencias \"¡Tres empanadas!\": la miseria moral escondida detrás de las buenas costumbres y los apellidos\nReírnos de nosotros mismos para desnudar la hipocresía cotidiana\nCada personaje es un espejo ácido y perfecto de la clase media\nUn clásico eterno que explica el país mejor que mil libros de sociología."
       },
       {
-        id: "the-northman", title: "The Northman", image: "",
+        id: "the-northman",
+        title: "The Northman",
+        image: "",
         text: "Venganza cruda en el frío del norte, barro, acero, ritual y destino trágico\nSostener una promesa durante años hasta cumplirla sin importar el costo personal\nLa fuerza primaria de la sangre, el cuerpo y la memoria ancestral\nMirar la propia historia de frente para romper la cadena del odio heredado\nDeterminación implacable en medio de la tormenta."
       },
       {
-        id: "ready-player-one", title: "Ready Player One", image: "",
+        id: "ready-player-one",
+        title: "Ready Player One",
+        image: "",
         text: "Un mundo real en ruinas donde la gente escapa hacia una realidad virtual\nBuscar las tres llaves ocultas en la memoria de la cultura pop y los viejos juegos\nDescubrir que las pistas están en mirar hacia atrás y jugar por amor al juego, no por codicia\nLa cooperación entre jugadores vence al monopolio corporativo que quiere controlar la red Recordar que lo más valioso y real sigue estando fuera de la pantalla."
       },
       {
-        id: "mickey-17", title: "Mickey 17", image: "",
+        id: "mickey-17",
+        title: "Mickey 17",
+        image: "",
         text: "Un trabajador prescindible al que clonan cada vez que muere en una misión peligrosa\nSer tratado como carne de cañón descartable por una corporación espacial sin escrúpulos\n¿Qué pasa cuando dos versiones de vos mismo se encuentran vivas al mismo tiempo?\nReclamar el derecho a ser único y dejar de morir para enriquecer a otros\nRebelarse contra un sistema que te considera una pieza reemplazable."
       },
       {
-        id: "snake", title: "Snake", image: "",
+        id: "snake",
+        title: "Snake",
+        image: "",
         text: "El juego de la viborita en la pantalla verde monocromática del viejo celular Nokia\nComer cada punto para crecer, sabiendo que cuanto más largo sos, menos espacio te queda\nEl peligro constante de chocarte con tu propia cola por ir demasiado rápido\nReflejos simples, concentración pura y avance paso a paso en silencio\nCrecer con inteligencia y paciencia sin enredarte en vos mismo."
       },
       {
-        id: "counter-strike", title: "Counter Strike", image: "",
+        id: "counter-strike",
+        title: "Counter Strike",
+        image: "",
         text: "El ciber del barrio, auriculares desfachatados y gritos de \"¡Cubrime en B!\"\nEstrategia en equipo, economía en las rondas y precisión en milésimas de segundo\nfocus en la mira\nNadie gana solo si no hay comunicación, confianza y respaldo entre compañeros\nAdrenalina, reflejos afilados y amistad forjada frente al monitor\npodes carrear pero no te la juegues ciegamente\nTáctica colectiva para resolver situaciones límite bajo presión."
       },
       {
-        id: "pes", title: "PES", image: "",
+        id: "pes",
+        title: "PES",
+        image: "",
         text: "El Pro Evolution Soccer en la Play 2, el torneo con amigos\nElegir equipo, armar la táctica y gritar el gol como si fuera la final del mundo\nLa magia del fútbol llevada al joystick\nRevancha inmediata\nEl juego hermoso que ahora tiene esa nostalgia"
       },
       {
-        id: "pump-it-up", title: "Pump It Up", image: "",
+        id: "pump-it-up",
+        title: "Pump It Up",
+        image: "",
         text: "Las flechas diagonales encendiéndose a toda velocidad en el fichín\nCoordinar pies, cabeza y respiración al ritmo acelerado de la música\nTranspirar frente a la mirada de los que esperan su turno\nSuperar tus propios límites a fuerza de práctica, memoria muscular y oído\nMover el cuerpo con precisión, energía y alegría en medio de la ciudad."
       },
       {
-        id: "mario-sonic", title: "Mario/Sonic", image: "",
+        id: "mario-sonic",
+        title: "Mario/Sonic",
+        image: "",
         text: "El fontanero que salta obstáculos y el erizo azul que corre a la velocidad del sonido\nDos formas clásicas de avanzar: la constancia precisa o el impulso veloz\nRescatar lo valioso, juntar monedas o anillos y enfrentar al jefe final\nLa aventura que nos enseñó a volver a intentar mientras nos quede una vida mas\nsiempre hay otro nivel por descubrir."
       },
       {
-        id: "street-fighter-mortal-kombat", title: "Street Fighter/Mortal Kombat", image: "",
+        id: "street-fighter-mortal-kombat",
+        title: "Street Fighter/Mortal Kombat",
+        image: "",
         text: "El combate mano a mano, aprender la combinación exacta para sacar el poder\nConocer tus propios movimientos, leer la guardia del rival y esperar el momento\nSuperar la prueba con técnica, reflejos y corazón\nCada pelea es una oportunidad para dominar tu propia energía.\nconoce a tu luchador"
       },
       {
-        id: "cyberpunk-2077", title: "Cyberpunk 2077", image: "",
+        id: "cyberpunk-2077",
+        title: "Cyberpunk 2077",
+        image: "",
         text: "Alta tecnología y vida precaria: rascacielos de neón y miseria en las calles de Night City\nmodificar el cuerpo, chromo en todos lados aunque me de cyberpsicosis es el efecto colateral\nlo que le da sentido en un mundo hipertecnológico son las personas que tenemos con nosotros\nNo dejar que la máquina ni el mercado te roben el alma ni la memoria\nResistir en las grietas del sistema.\nun dia vamos a reventar a la coorporacion Arasaka"
       },
       {
-        id: "virgen-de-lujan", title: "Virgen de Luján", image: "",
+        id: "virgen-de-lujan",
+        title: "Virgen de Luján",
+        image: "",
         text: "La imagen de arcilla que en 1630 eligió quedarse a orillas del río Luján\nPatrona del pueblo humilde, de los peregrinos que caminan kilómetros por promesa o gratitud Manto celeste y blanco que abraza sin preguntar ni pedir explicaciones\nFe sencilla y profunda que acompaña en los momentos difíciles\nEl cobijo espiritual que camina junto a los de abajo"
       },
       {
-        id: "virgen-maria", title: "Virgen María", image: "",
+        id: "virgen-maria",
+        title: "Virgen María",
+        image: "",
         text: "La madre, presencia que escucha en silencio y consuela el dolor nuestro\nFuerza tranquila que sostiene la esperanza incluso al pie de la cruz\nSímbolo universal de cuidado incondicional, compasión y entrega\nel abrazo cálido en medio de la intemperie del mundo\nla mama de jesus, la que nos escucha antes que a todos\nAbrir el corazón para recibir calma, alivio y protección."
       },
       {
-        id: "iemanja", title: "Iemanjá", image: "",
+        id: "iemanja",
+        title: "Iemanjá",
+        image: "",
         text: "La madre de los peces, reina del mar y dueña de las aguas saladas donde se limpian todas las penas\nCada febrero le llevamos flores blancas, perfumes y barquitos en la orilla\nFuerza maternal inmensa que nutre, protege y renueva la vida con cada ola\nEl vaivén profundo del océano que arrastra lo que ya no sirve\nDejar que las olas del mar se lleven lo que pesa en el alma."
       },
       {
-        id: "constantine", title: "Constantine", image: "",
+        id: "constantine",
+        title: "Constantine",
+        image: "",
         text: "El detective de lo oculto y cigarrillo encendido en la mano\nCaminar por la frontera peligrosa entre umbrales,\nir el cielo y el infierno sin rendirse ante ninguno y sabiendo volver\nUsar la astucia, el conocimiento prohibido para proteger a la humanidad\nuna vez nos rendimos y nos mandaron al inframundo pero no era nuestro tiempo todavia\npateando un par de traseros demoniacos quizas podemos pagar nuestra entrada\nPagar el precio personal de ver lo que otros prefieren ignorar\nEnfrentar la oscuridad con ingenio, calle y coraje."
       },
       {
-        id: "mahoraga", title: "Mahoraga", image: "",
+        id: "mahoraga",
+        title: "Mahoraga",
+        image: "",
         text: "El general divino de las ocho empuñaduras\ngira la rueda y se adapta a cualquier fenómeno\nRecibir el golpe de lleno, analizarlo y volverse inmune a lo que antes te hacía daño\nLa capacidad absoluta de supervivencia y transformación frente a lo imposible\nNingún ataque funciona dos veces contra quien aprende de cada herida\nAdaptarse, resistir y volverse invencible ante la adversidad."
       },
       {
-        id: "oxum", title: "Oxum", image: "",
+        id: "oxum",
+        title: "Oxum",
+        image: "",
         text: "Orisha de las aguas dulces, los ríos, las cascadas, el oro y la belleza\nLa dulzura que fluye como el arroyo pero tiene la fuerza constante de erosionar la piedra\nDiosa del amor propio, la fertilidad, el arte y la abundancia afectiva\nMirarse en el espejo del agua con orgullo, ternura y dignidad\nSanar las emociones con suavidad, gracia y firmeza.\ngracias querida Oxum"
       },
       {
-        id: "intuicion", title: "Intuición", image: "",
+        id: "intuicion",
+        title: "Intuición",
+        image: "",
         text: "Mirar hacia adentro y contemplar con claridad y atencion\nEsa voz silenciosa que sabe antes de que la cabeza arme argumentos\nBrújula interna que te avisa en quién confiar y de dónde salir a tiempo\nConectar con lo que sentís sin dejarte tapar por el ruido externo ni las opiniones ajenas\nConfiar en tu propio radar porque rara vez se equivoca.\nuna gran arma para encontrar la salida y respuestas"
       },
       {
-        id: "revelacion", title: "Revelación", image: "",
+        id: "revelacion",
+        title: "Revelación",
+        image: "",
         text: "Correr de golpe el velo que ocultaba una verdad\ninstante exacto de lucidez donde todas las piezas sueltas encajan\nVer con claridad lo que siempre estuvo ahí pero no querías o no podías mirar\nVerdad que libera aunque al principio sacuda las certezas viejas\nAbrir los ojos de adentro para caminar a conciencia despierta.\nprepara el caracter para saber atajar las revelaciones\nfluir como un instrumento que sabe recibir, llenarse y dejar correr"
       },
       {
-        id: "china", title: "China", image: "",
+        id: "china",
+        title: "China",
+        image: "",
         text: "El País del Centro, una civilización de cinco mil años en constante transformación\nPaciencia estratégica que piensa en décadas mientras otros miran apenas el día a día\nDe la antigua ruta de la seda a liderar la tecnología, la infraestructura y el comercio mundial\nEl peso de una historia milenaria que reconfigura el tablero global\nPlanificación a largo plazo, disciplina y fuerza colectiva."
       },
       {
-        id: "eeuu", title: "EEUU", image: "",
+        id: "eeuu",
+        title: "EEUU",
+        image: "",
         text: "El imperio del norte, tierra de contradicciones profundas entre la riqueza extrema y someter a otros paises para sostener su modelo\nFábrica global de cultura, tecnología y poder militar en disputa\nEl sueño americano convertido en pesadilla de deuda, soledad y desigualdad para muchos\nUna potencia que siente el crujido de su propia hegemonía frente al mundo\nMirar con ojos críticos al gigante que intenta dictar las reglas de todos."
       },
       {
-        id: "rusia", title: "Rusia", image: "",
+        id: "rusia",
+        title: "Rusia",
+        image: "",
         text: "La inmensidad euroasiática, inviernos interminables, literatura profunda y resistencia histórica\nEl pueblo que frenó al nazismo a costa de millones de vidas en la nieve\nTablero complejo entre la tradición imperial, la memoria soviética y la geopolítica actual\nFuerza telúrica que no se deja rodear ni someter fácilmente\nUn actor decisivo en el equilibrio multipolar del planeta."
       },
       {
-        id: "brasil", title: "Brasil", image: "",
+        id: "brasil",
+        title: "Brasil",
+        image: "",
         text: "gigante alegre y profundo de Sudamérica, corazón verde del Amazonas\nTierra de samba, resistencia quilombola, diversidad inmensa y potencia industrial\nHermano mayor de la Patria Grande con el que compartimos destino, río y frontera\nCuando Brasil y Argentina caminan juntos, toda la región se pone de pie\nAlegría combativa y riqueza natural que el mundo codicia."
       },
       {
-        id: "argentina", title: "Argentina", image: "",
+        id: "argentina",
+        title: "Argentina",
+        image: "",
         text: "La tierra del Río de la Plata, las pampas infinitas y la cordillera\nPaís de contrastes intensos, capaz de vivir las crisis más duras y de las gestas más solidarias\nCuna del folklore, fútbol y la ciencia pública, Madres, Abuelas y orgullo popular\nUn pueblo que cae mil veces y mil veces se vuelve a levantar inventando salidas\nTierra querida que llevamos tatuada en la forma de hablar, de compartir y de resistir."
       }
     ];
@@ -1363,9 +1505,9 @@
         title: "Pasado, Presente y Futuro — Línea del Tiempo",
         desc: "De dónde venís, qué se juega ahora y hacia dónde proyecta el movimiento."
       },
-      relacion: {
-        title: "Relación — Lectura Completa del Vínculo (7 Cartas)",
-        desc: "Postura y sentir de cada parte, lo que va a hacer cada uno y la dinámica general que predomina hoy."
+      pareja: {
+        title: "Pareja y Amor — Corazón, Espejo y Camino",
+        desc: "Cómo estás en el afecto, qué trae el otro, qué pide el vínculo y hacia dónde va."
       },
       caminos: {
         title: "Tres Caminos — Decisión y Movimiento",
@@ -1418,14 +1560,11 @@
         { symbol: '☉', title: 'Presente', sub: 'Lo que está latiendo ahora mismo' },
         { symbol: '☿', title: 'Futuro', sub: 'Lo que se gesta si sostenés este rumbo' }
       ],
-      relacion: [
-        { symbol: '☿', title: 'Lo que piensa uno de la relación', sub: 'Lectura mental, idea o análisis propio sobre el vínculo' },
-        { symbol: '☽', title: 'Sentimientos y emociones en la relación', sub: 'Qué se siente y qué emociona desde adentro' },
-        { symbol: '☉', title: 'Postura de uno o qué va a hacer', sub: 'Actitud tomada o paso concreto que va a dar uno' },
-        { symbol: '☿', title: 'Lo que piensa el otro de la relación o de uno', sub: 'Cómo lee o mira el otro el vínculo o a vos' },
-        { symbol: '☽', title: 'Sentimientos que tiene por uno o la relación', sub: 'Afecto, herida, apego o emoción del otro' },
-        { symbol: '☉', title: 'Qué va a hacer el otro para la relación', sub: 'Movimiento o aporte que se dispone a hacer el otro' },
-        { symbol: '☉☽☿', title: 'Dinámica general y temas predominantes', sub: 'El clima del vínculo y los temas centrales hoy' }
+      pareja: [
+        { symbol: '☉', title: 'Tu Corazón / Posición', sub: 'Qué sentís y qué ponés en juego' },
+        { symbol: '☽', title: 'El Otro / El Espejo', sub: 'Qué trae o refleja la otra persona' },
+        { symbol: '☿', title: 'El Encuentro / Puente', sub: 'Qué los une o qué necesita ser hablado' },
+        { symbol: '☉', title: 'Destino del Vínculo', sub: 'Hacia dónde camina la relación' }
       ],
       caminos: [
         { symbol: '☽', title: 'Lo que Queda Atrás', sub: 'Qué se suelta o se cierra' },
@@ -1546,17 +1685,17 @@
       const candidates = [imageUrl];
       const fname = decodeURIComponent(imageUrl.split('/').pop() || '');
       const dotIdx = fname.lastIndexOf('.');
-      const stem = dotIdx > 0 ? fname.slice(0, dotIdx) : fname;
-      const stems = [stem, stem.charAt(0).toUpperCase() + stem.slice(1)];
-      const exts = ['png', 'jpg', 'jpeg', 'jfif', 'webp'];
-      stems.forEach(st => {
+      if (dotIdx > 0) {
+        const stem = fname.slice(0, dotIdx);
+        const exts = ['png', 'jpg', 'jpeg', 'jfif', 'webp', 'PNG', 'JPG', 'JPEG'];
         exts.forEach(ext => {
-          const f = `${st}.${ext}`;
-          [rawImgUrl(f), cdnImgUrl(f)].forEach(u => {
-            if (!candidates.includes(u)) candidates.push(u);
-          });
+          const f = `${stem}.${ext}`;
+          const u1 = imgUrl(f);
+          const u2 = fallbackImgUrl(f);
+          if (!candidates.includes(u1)) candidates.push(u1);
+          if (!candidates.includes(u2)) candidates.push(u2);
         });
-      });
+      }
       return candidates;
     }
 
@@ -1588,6 +1727,8 @@
           data-fallbacks="${escapeAttr(JSON.stringify(candidates))}"
           data-try-idx="0"
           alt="${escapeAttr(card.title)}"
+          loading="lazy"
+          referrerpolicy="no-referrer"
           onerror="handleCardImgError(this)"
         />
         <div class="card-art-placeholder" style="display:none;"><span style="font-size:1.6rem;">☉ ☽ ☿</span><strong>${escapeHtml(card.title)}</strong></div>
@@ -1618,7 +1759,7 @@
       document.getElementById('count-total').textContent = deck.length;
       const withImg = deck.filter(c => c.image).length;
       document.getElementById('repo-status').textContent =
-        `12 tiradas · ${deck.length} cartas · ${withImg} con imagen en /img · @tarotdelconurbano`;
+        `12 tiradas · ${deck.length} cartas · ${withImg} con imagen en /img`;
     }
 
     function populateImageSelector() {
@@ -1741,7 +1882,7 @@
               <div class="deck-excerpt ${isSeed ? 'seed-quote' : ''}">${escapeHtml(text)}</div>
             </div>
             <button class="deck-action-btn" onclick="openEditModal('${escapeAttr(card.id)}')">
-              ✎ Ver completa / Editar
+              ✎ ${isSeed ? 'Ampliar / Editar' : 'Editar / Leer'}
             </button>
           </div>
         `;
@@ -1758,12 +1899,7 @@
 
       if (!card) return;
 
-      const { text } = getCardDisplayText(card);
-      document.getElementById('modal-heading').textContent = isNew ? 'Nueva Carta' : card.title;
-      document.getElementById('modal-full-view').classList.toggle('hidden', isNew);
-      document.getElementById('modal-art-container').innerHTML = isNew ? '' : renderArtHtml(card);
-      document.getElementById('modal-text-container').textContent = isNew ? '' : text;
-
+      document.getElementById('modal-heading').textContent = isNew ? 'Nueva Carta' : `Carta: ${card.title}`;
       document.getElementById('edit-id').value = isNew ? '' : card.id;
       document.getElementById('edit-title').value = card.title;
       document.getElementById('edit-image').value = card.image || '';
